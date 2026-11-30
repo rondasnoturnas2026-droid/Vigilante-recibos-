@@ -3359,15 +3359,21 @@ final valor = mesCartao == 12 &&
 ),
     ),
     const SizedBox(width: 8),
-    if (abaAtual == 0)
+        if (abaAtual == 0)
       IconButton(
-        tooltip: 'Avisar',
+        tooltip: mensalidade['mensagemEnviada'] == true
+            ? 'Mensagem enviada'
+            : 'Avisar',
         onPressed: () => _avisarCliente(mensalidade),
         icon: Icon(
-  Icons.notifications_active_outlined,
-  size: 18,
-  color: Theme.of(context).colorScheme.onSurface,
-),
+          mensalidade['mensagemEnviada'] == true
+              ? Icons.chat_bubble
+              : Icons.notifications_active_outlined,
+          size: 18,
+          color: mensalidade['mensagemEnviada'] == true
+              ? Colors.green
+              : Theme.of(context).colorScheme.onSurface,
+        ),
         padding: EdgeInsets.zero,
         visualDensity: VisualDensity.compact,
         constraints: const BoxConstraints.tightFor(
@@ -3375,7 +3381,6 @@ final valor = mesCartao == 12 &&
           height: 28,
         ),
       ),
-  ],
 ),
         if ((mensalidade['retorno'] ?? '').toString().isNotEmpty)
           Text(

@@ -2613,6 +2613,7 @@ const espacoAntesQr = 64.0;
         filePath: arquivo.path,
       );
                 }
+      await registrarMensagemEnviada();
       } catch (e) {
     if (!mounted) return;
 

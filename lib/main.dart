@@ -2448,6 +2448,16 @@ pixCopiaECola = ImpressoraBluetoothService._gerarPixCopiaECola(
   controlador.dispose();
 
   if (!mounted || confirmar != true || textoFinal.isEmpty) return;
+          Future<void> registrarMensagemEnviada() async {
+    mensalidade['mensagemEnviada'] = true;
+    mensalidade['mensagemEnviadaEm'] =
+        DateTime.now().toIso8601String();
+
+    await widget.store.salvarMensalidades();
+
+    if (!mounted) return;
+    setState(() {});
+          }
 
   if (tipoAviso == 'texto') {
     final telefoneInternacional =

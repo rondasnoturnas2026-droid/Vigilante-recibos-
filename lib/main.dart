@@ -3394,6 +3394,7 @@ final valor = mesCartao == 12 &&
           height: 28,
         ),
       ),
+    ],
 ),
         if ((mensalidade['retorno'] ?? '').toString().isNotEmpty)
           Text(

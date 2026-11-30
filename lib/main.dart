@@ -2473,11 +2473,13 @@ pixCopiaECola = ImpressoraBluetoothService._gerarPixCopiaECola(
       mode: LaunchMode.externalApplication,
     );
 
-    if (!abriu && mounted) {
+        if (!abriu && mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Não foi possível abrir o WhatsApp.')),
       );
-    }
+    } else if (abriu) {
+      await registrarMensagemEnviada();
+        }
     return;
   }
 
